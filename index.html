@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grand Royale — CSS‑Only (Pro v3)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Page state (CSS only) -->
+  <input type="radio" name="page" id="view_home" checked hidden />
+  <input type="radio" name="page" id="view_game" hidden />
+  <input type="radio" name="page" id="view_board" hidden />
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Grand Royale — CSS‑Only</h1>
+    </div>
+    <!-- Shared username input: same element across views -->
+    <div class="userbox">
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Enter name…" />
+    </div>
+    <nav class="nav">
+      <label for="view_home">Home</label>
+      <label for="view_game" class="gate">Game</label>
+      <label for="view_board">Leaderboards</label>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HOME -->
+    <section class="view home">
+      <div class="hero card">
+        <h2>Welcome to the Floor</h2>
+        <p>Type your name above to unlock the game. No JavaScript — CSS gate only.</p>
+        <div class="enter">
+          <label for="view_game" class="cta">Enter Casino</label>
+          <p class="note">Your username is the same input used on the game screen — no retyping.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section class="view game">
+      <section class="card bank">
+        <h2>Player & Bank</h2>
+        <div class="grid bankgrid">
+          <div>
+            <label>Player</label>
+            <div class="pill mirror"><span aria-hidden="true">👤</span><span class="mirror-help">Your username is in the top bar.</span></div>
+          </div>
+          <div>
+            <label>Starting Balance</label>
+            <div class="pill">$<strong>1000</strong></div>
+          </div>
+          <div class="bets">
+            <h3>Place Your Bet</h3>
+            <div class="bet-row">
+              <input type="radio" name="bet" id="bet10" checked /><label for="bet10">$10</label>
+              <input type="radio" name="bet" id="bet50" /><label for="bet50">$50</label>
+              <input type="radio" name="bet" id="bet100" /><label for="bet100">$100</label>
+              <input type="radio" name="bet" id="bet250" /><label for="bet250">$250</label>
+            </div>
+          </div>
+          <div class="outcome">
+            <h3>Outcome (Demo)</h3>
+            <div class="out-row">
+              <input type="radio" name="out" id="out_idle" checked /><label for="out_idle">Pending</label>
+              <input type="radio" name="out" id="out_win" /><label for="out_win">Win</label>
+              <input type="radio" name="out" id="out_lose" /><label for="out_lose">Lose</label>
+            </div>
+          </div>
+          <div class="speed">
+            <h3>Spin Feel</h3>
+            <div class="speed-row">
+              <input type="radio" name="spd" id="spd_smooth" checked /><label for="spd_smooth">Smooth</label>
+              <input type="radio" name="spd" id="spd_sport" /><label for="spd_sport">Sporty</label>
+              <input type="radio" name="spd" id="spd_relax" /><label for="spd_relax">Relaxed</label>
+            </div>
+          </div>
+          <div class="balance">
+            <h3>Displayed Balance</h3>
+            <div class="balances">
+              <span class="bal start">$1000</span>
+              <span class="bal win10">$1010</span><span class="bal win50">$1050</span><span class="bal win100">$1100</span><span class="bal win250">$1250</span>
+              <span class="bal lose10">$990</span><span class="bal lose50">$950</span><span class="bal lose100">$900</span><span class="bal lose250">$750</span>
+            </div>
+            <p class="note">Choose a bet, then set Win/Lose to reveal a prewritten balance (CSS state).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card machine casino">
+        <div class="controls">
+          <label class="btn"><input id="spin" type="checkbox"/><span>Spin</span></label>
+          <label class="btn outline"><input id="winDemo" type="checkbox"/><span>Win Demo</span></label>
+        </div>
+        <div class="cabinet gold">
+          <div class="sign">Jackpot</div>
+          <div class="reels smooth">
+            <!-- IMPORTANT: duplicate the 7 symbols to 14 so we never run out -->
+            <div class="reel r1">
+              <div class="strip">
+                <span>🍒</span><span>🍋</span><span>🔔</span><span>7️⃣</span><span>🍀</span><span>🍇</span><span>⭐</span>
+                <span>🍒</span><span>🍋</span><span>🔔</span><span>7️⃣</span><span>🍀</span><span>🍇</span><span>⭐</span>
+              </div>
+            </div>
+            <div class="reel r2">
+              <div class="strip">
+                <span>🍋</span><span>7️⃣</span><span>🍒</span><span>⭐</span><span>🔔</span><span>🍀</span><span>🍇</span>
+                <span>🍋</span><span>7️⃣</span><span>🍒</span><span>⭐</span><span>🔔</span><span>🍀</span><span>🍇</span>
+              </div>
+            </div>
+            <div class="reel r3">
+              <div class="strip">
+                <span>🔔</span><span>🍇</span><span>🍋</span><span>🍀</span><span>7️⃣</span><span>🍒</span><span>⭐</span>
+                <span>🔔</span><span>🍇</span><span>🍋</span><span>🍀</span><span>7️⃣</span><span>🍒</span><span>⭐</span>
+              </div>
+            </div>
+            <div class="winline"></div>
+          </div>
+          <div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="help">Smooth bezier‑eased spin + exact row math so symbols land perfectly.</p>
+      </section>
+    </section>
+
+    <!-- LEADERBOARDS -->
+    <section class="view board">
+      <section class="card leaderboard">
+        <h2>Leaderboards (Demo)</h2>
+        <div class="lb-controls">
+          <input type="checkbox" id="clearLB" hidden>
+          <label for="clearLB" class="danger">Clear Table</label>
+        </div>
+        <div class="tabs">
+          <input type="radio" name="lb" id="lb_today" checked hidden /><label for="lb_today">Today</label>
+          <input type="radio" name="lb" id="lb_all" hidden /><label for="lb_all">All‑Time</label>
+          <div class="tabwrap">
+            <div class="tab today">
+              <table class="table">
+                <thead><tr><th>#</th><th>Player</th><th>Best Win</th></tr></thead>
+                <tbody class="rows">
+                  <tr><td>1</td><td contenteditable="true">Ajay</td><td contenteditable="true">1200</td></tr>
+                  <tr><td>2</td><td contenteditable="true">Shri</td><td contenteditable="true">900</td></tr>
+                  <tr><td>3</td><td contenteditable="true">Alex</td><td contenteditable="true">640</td></tr>
+                </tbody>
+                <tbody class="cleared"><tr><td colspan="3" class="empty">— No entries —</td></tr></tbody>
+              </table>
+            </div>
+            <div class="tab all">
+              <table class="table">
+                <thead><tr><th>#</th><th>Player</th><th>Best Win</th></tr></thead>
+                <tbody class="rows">
+                  <tr><td>1</td><td contenteditable="true">Nina</td><td contenteditable="true">3000</td></tr>
+                  <tr><td>2</td><td contenteditable="true">Rao</td><td contenteditable="true">2600</td></tr>
+                  <tr><td>3</td><td contenteditable="true">Zed</td><td contenteditable="true">2100</td></tr>
+                </tbody>
+                <tbody class="cleared"><tr><td colspan="3" class="empty">— No entries —</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="foot">© 2025 • CSS‑Only Showcase</footer>
+
+<script>
+(function(){
+  const spin = document.getElementById('spin');
+  const winRadio = document.getElementById('out_win');
+  const loseRadio = document.getElementById('out_lose');
+  if(!spin || !winRadio || !loseRadio) return;
+
+  // Find the label that toggles spin to hook user clicks
+  const spinLabel = Array.from(document.querySelectorAll('label.btn, label')).find(l => l.htmlFor === 'spin') || null;
+
+  function setOutcome(){
+    // ~70% win, ~30% lose
+    const r = Math.random();
+    if(r < 0.70){
+      winRadio.checked = true;
+    }else{
+      loseRadio.checked = true;
+    }
+  }
+
+  // On spin toggle (via label click), choose outcome before animations run
+  if(spinLabel){
+    spinLabel.addEventListener('click', function(){
+      // If about to turn on spin, pick an outcome
+      if(!spin.checked){ setOutcome(); }
+      // If turning off (reset), do nothing special
+    });
+  }else{
+    // Fallback: on change of checkbox
+    spin.addEventListener('change', function(){
+      if(spin.checked){ setOutcome(); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

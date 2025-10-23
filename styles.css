@@ -1,0 +1,167 @@
+/* CSS-Only Casino Pro v3 — smooth reels + exact row math + shared username */
+:root{
+  --bg:#070509; --panel:#0f0a14; --ink:#fff7f1; --muted:#b2a6be;
+  --accent:#ffbf3c; --green:#22c55e; --danger:#ff4d6d;
+  --shadow:0 30px 80px rgba(0,0,0,.45); --r:18px;
+
+  /* Reel row height (each symbol cell) */
+  --cell: 72px;
+
+  /* default spin timing */
+  --t1: 2.8s; --t2: 3.2s; --t3: 3.8s;
+  --d2:.18s; --d3:.36s;
+}
+*{box-sizing:border-box} html,body{height:100%}
+body{margin:0; background: radial-gradient(800px 280px at 50% -10%, rgba(255,191,60,.16), transparent 50%), var(--bg); color:var(--ink); font-family: ui-sans-serif, -apple-system, Segoe UI, Inter, Roboto}
+a{color:inherit; text-decoration:none}
+.foot{text-align:center; padding:30px 16px; opacity:.7}
+
+/* Topbar + username */
+.topbar{display:grid; grid-template-columns: 1fr auto auto; align-items:center; gap:12px; padding:14px 16px}
+.brand h1{margin:0; font-size: clamp(18px, 2.2vw, 28px)}
+.userbox{display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#00000030; border:1px solid #ffffff22}
+.userbox label{opacity:.75; font-size:13px}
+#username{border:0; outline:none; background:transparent; color:var(--ink); min-width:160px}
+#username::placeholder{color:#ffffff70}
+
+/* Gate: disable Game tab until username is non-empty */
+.nav label{padding:8px 10px; border:1px solid #ffffff22; border-radius:10px; margin-left:8px; cursor:pointer}
+.nav .gate{opacity:.4; pointer-events:none}
+:root:has(#username:not(:placeholder-shown)) .nav .gate{opacity:1; pointer-events:auto}
+
+/* Views */
+.wrap{max-width:1200px; margin:20px auto 80px; padding:0 16px}
+.view{display:none}
+#view_home:checked ~ .wrap .home{display:block}
+#view_game:checked ~ .wrap .game{display:block}
+#view_board:checked ~ .wrap .board{display:block}
+
+/* Cards */
+.card{background:linear-gradient(180deg, #ffffff08, #00000030); border:1px solid #ffffff1f; border-radius:var(--r); box-shadow:var(--shadow); padding: clamp(16px, 2vw, 22px); margin-bottom:16px}
+.cta{display:inline-block; padding:10px 14px; border-radius:12px; border:1px solid #ffd27966; background:#2a1b07; color:#ffe8b0; font-weight:800; cursor:pointer}
+.note{opacity:.8; font-size:14px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px; background:#00000030; border:1px solid #ffffff22}
+
+/* Bank */
+.bankgrid{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px}
+.bet-row, .out-row, .speed-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.bank input[type=radio]{display:none}
+.bank label{padding:8px 12px; border-radius:10px; border:1px solid #ffffff22; background:#00000025; cursor:pointer}
+.bank input:checked + label{background:#2d1b0b; border-color:#ffd279aa; color:#ffe2a1; box-shadow: 0 0 0 3px rgba(255,210,121,.18) inset}
+
+.balances{display:flex; gap:10px; align-items:center; min-height:36px}
+.bal{display:none; font-weight:800; font-size:20px; letter-spacing:.4px}
+#out_idle:checked ~ .balance .start{display:inline}
+:root:has(#out_win:checked):has(#bet10:checked) .balance .win10{display:inline}
+:root:has(#out_win:checked):has(#bet50:checked) .balance .win50{display:inline}
+:root:has(#out_win:checked):has(#bet100:checked) .balance .win100{display:inline}
+:root:has(#out_win:checked):has(#bet250:checked) .balance .win250{display:inline}
+:root:has(#out_lose:checked):has(#bet10:checked) .balance .lose10{display:inline}
+:root:has(#out_lose:checked):has(#bet50:checked) .balance .lose50{display:inline}
+:root:has(#out_lose:checked):has(#bet100:checked) .balance .lose100{display:inline}
+:root:has(#out_lose:checked):has(#bet250:checked) .balance .lose250{display:inline}
+
+/* Machine visuals */
+.machine .controls{display:flex; gap:8px; margin-bottom:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; cursor:pointer}
+.btn input{display:none}
+.btn span{display:inline-block; padding:10px 14px; background:linear-gradient(180deg, #ffffff12, #00000028); border:1px solid #ffffff22; border-radius:12px}
+.btn.outline span{background:transparent}
+
+.cabinet{position:relative; border-radius:18px; padding:18px; background: radial-gradient(600px 200px at 20% -20%, rgba(255,191,60,.14), transparent 40%), #0d0a0f; border:1px solid #ffffff22}
+.reels{position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:22px; background: linear-gradient(180deg, #0f0a12, #070509); border-radius:16px; perspective:800px; overflow:hidden}
+
+/* EXACT geometry: 3 rows visible */
+.reel{position:relative; height: calc(var(--cell) * 3); border-radius:14px; border:1px solid #ffffff22; overflow:hidden; background: radial-gradient(200px 80px at 50% 0%, #ffffff06, transparent 50%), #0b0e14; transform: rotateX(22deg); transform-style:preserve-3d; backface-visibility:hidden; box-shadow: inset 0 14px 40px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.28)}
+.strip{position:absolute; left:0; right:0; top:0; display:flex; flex-direction:column; gap:0; will-change: transform}
+.strip span{display:flex; align-items:center; justify-content:center; height: var(--cell); font-size: 52px; line-height:1; filter: drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+
+.winline{position:absolute; left:12px; right:12px; top:50%; height:var(--cell); transform:translateY(-50%); border-radius:12px; outline:0px solid transparent; pointer-events:none}
+
+/* Speed presets via CSS variables */
+:root:has(#spd_sport:checked){ --t1: 2.2s; --t2: 2.6s; --t3: 3.0s }
+:root:has(#spd_relax:checked){ --t1: 3.8s; --t2: 4.4s; --t3: 5.0s }
+
+/* Smooth, bezier-eased keyframes that land on whole rows (multiples of --cell) */
+@keyframes spinSmooth1{
+  0%   { transform: translateY(0);                               filter: blur(0) }
+  20%  {                                                         filter: blur(1.1px) }
+  80%  { transform: translateY(calc(-1 * var(--cell) * 7));      filter: blur(1.1px) }
+  100% { transform: translateY(calc(-1 * var(--cell) * 8));      filter: blur(.2px) }
+}
+@keyframes spinSmooth2{
+  0%   { transform: translateY(0);                               filter: blur(0) }
+  20%  {                                                         filter: blur(1.1px) }
+  80%  { transform: translateY(calc(-1 * var(--cell) * 8));      filter: blur(1.1px) }
+  100% { transform: translateY(calc(-1 * var(--cell) * 9));      filter: blur(.2px) }
+}
+@keyframes spinSmooth3{
+  0%   { transform: translateY(0);                               filter: blur(0) }
+  20%  {                                                         filter: blur(1.1px) }
+  80%  { transform: translateY(calc(-1 * var(--cell) * 9));      filter: blur(1.1px) }
+  100% { transform: translateY(calc(-1 * var(--cell) * 10));     filter: blur(.2px) }
+}
+
+/* Apply animations on spin */
+:root:has(#spin:checked) .reels.smooth .r1 .strip{ animation: spinSmooth1 var(--t1) cubic-bezier(.2,.8,.2,1) forwards }
+:root:has(#spin:checked) .reels.smooth .r2 .strip{ animation: spinSmooth2 var(--t2) cubic-bezier(.2,.8,.2,1) forwards var(--d2) }
+:root:has(#spin:checked) .reels.smooth .r3 .strip{ animation: spinSmooth3 var(--t3) cubic-bezier(.2,.8,.2,1) forwards var(--d3) }
+
+/* Reel polish during spin */
+:root:has(#spin:checked) .reel{ filter: blur(.6px) brightness(1.03) }
+
+/* Win-line flash */
+@keyframes flash{0%,100%{outline-width:0; outline-color:transparent; box-shadow:none} 50%{outline-width:4px; outline-color: var(--green); box-shadow: 0 0 0 6px rgba(34,197,94,.18)}}
+:root:has(#winDemo:checked) .winline{ animation:flash 1s ease-in-out 4 alternate }
+
+/* Confetti */
+.confetti{position:absolute; inset:0; pointer-events:none; overflow:hidden; display:none}
+:root:has(#winDemo:checked) .confetti, :root:has(#spin:checked):has(#out_win:checked) .confetti{display:block}
+.confetti i{position:absolute; top:-20px; width:12px; height:16px; background:linear-gradient(180deg, #ffd279, #ff8822); transform:rotate(15deg); animation: conf 1.2s linear infinite; opacity:0}
+.confetti i:nth-child(1){left:8%}.confetti i:nth-child(2){left:18%}.confetti i:nth-child(3){left:28%}.confetti i:nth-child(4){left:38%}.confetti i:nth-child(5){left:48%}.confetti i:nth-child(6){left:58%}.confetti i:nth-child(7){left:68%}.confetti i:nth-child(8){left:78%}.confetti i:nth-child(9){left:88%}.confetti i:nth-child(10){left:95%}
+@keyframes conf{0%{transform:translateY(-20px) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(260px) rotate(360deg); opacity:.9}}
+
+/* Leaderboards */
+.leaderboard .lb-controls{display:flex; justify-content:flex-end; margin-bottom:8px}
+.leaderboard .lb-controls label,.danger{padding:8px 12px; border:1px solid #ffffff22; border-radius:10px; background:#2a0d12; color:#ffc6cf; cursor:pointer}
+.leaderboard .tabs{display:grid; grid-template-columns:auto auto 1fr; align-items:end; gap:10px}
+.leaderboard .tabs input{display:none}
+.leaderboard .tabs label{padding:8px 12px; border:1px solid #ffffff22; border-bottom:none; border-radius:10px 10px 0 0; background:#ffffff0a; cursor:pointer}
+.leaderboard .tabwrap{grid-column:1/-1; border:1px solid #ffffff22; border-radius:0 12px 12px 12px; padding:12px; background:#00000014}
+.leaderboard .tab{display:none}
+#lb_today:checked ~ label[for="lb_today"]{background:#ffffff18}
+#lb_all:checked ~ label[for="lb_all"]{background:#ffffff18}
+#lb_today:checked ~ .tabwrap .today{display:block}
+#lb_all:checked ~ .tabwrap .all{display:block}
+.table{width:100%; border-collapse:collapse}
+thead th{text-align:left; font-size:14px; opacity:.8}
+tbody td{padding:8px 6px; border-top:1px dashed #ffffff25}
+tbody tr:first-child td{border-top:none}
+.empty{text-align:center; padding:26px 0; opacity:.7}
+:root:has(#clearLB:checked) .board .rows{display:none}
+:root:has(#clearLB:checked) .board .cleared{display:table-row-group}
+
+/* Accessibility */
+:focus-visible{outline:3px solid #ffd279; outline-offset:3px; border-radius:6px}
+@media (prefers-reduced-motion: reduce){
+  :root{ --t1:.1s; --t2:.1s; --t3:.1s }
+  .confetti i{display:none}
+  .winline{animation:none}
+}
+
+/* Win glow pulse when out_win + spin */
+:root:has(#spin:checked):has(#out_win:checked) .reels{
+  animation: winPulse 1200ms ease-in-out 2;
+  box-shadow:
+    inset 0 0 30px rgba(245,192,70,.35),
+    0 0 0 3px rgba(245,192,70,.75),
+    0 0 55px 15px rgba(245,192,70,.45),
+    var(--shadow);
+}
+@keyframes winPulse{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.02); }
+}
+
+/* Winline only when win forced */
+:root:has(#spin:checked):has(#out_win:checked) .winline{ animation:flash 1s ease-in-out 4 alternate }
